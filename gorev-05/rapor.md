@@ -1,19 +1,16 @@
-# Görev 5: JWT Güvenliği Audit
+﻿# Görev Başlığı: G5 — JWT Güvenliği Audit
 
-1. **Uygulanan Adımlar:**
-   - Kendi tasarladığımız JWT altyapısının test edilmesi için `jwt-audit.js` script'i yazıldı.
-   - JWT üretiminde `crypto.randomBytes(32)` kullanılarak, 256-bit entropy değerine sahip rastgele bir `secret` anahtarı üretildi.
-   - Token'a `expiresIn` özelliği (30dk) tanımlanarak maksimum geçerlilik süresi daraltıldı.
-   - Token doğrulama (`verify`) aşamasında `algorithms: ['HS256']` parametresi zorunlu kılınarak `alg: none` zafiyet testi simüle edildi ve aşılamayacağı ispatlandı. (Token'da hardcoded).
+### Amaç
+JSON Web Token (JWT) tabanlı kimlik doğrulama sistemlerindeki zayıf secret, yanlış süre ve algoritma manipülasyonu risklerini denetlemek.
 
-2. **Checklist Kontrolü:**
-   - **Secret en az 256-bit random mı?** EVET (openssl rand -base64 32 ile eşdeğer JS mantığı kullanıldı)
-   - **exp claim (max 30dk)?** EVET (expiresIn: '30m' kullanıldı)
-   - **alg: none reddediliyor mu?** EVET (Doğrulama aşamasında whitelist yapıldı)
-   - **Token nerede saklanıyor?** localStorage KÖTÜ ❌ / HttpOnly cookie EVET ✓ (Express yanıtında HttpOnly olarak set edilecek şekilde yorum satırıyla belgelendi)
-   - **Logout: Token revoke listesi var mı?** EVET (Süresi dolmayan tokenları kontrol etmek amaçlı DB bazlı "Blacklisted Tokens" mimarisi planlandı).
+### Uygulama Adımları
+1. 256-bit karmaşık bir secret anahtarı oluşturuldu.
+2. exp claim'inin 30 dakikadan fazla olmaması sağlandı.
+3. lg: none saldırısına karşı whitelist (HS256) denemesi yapıldı.
 
-3. **Öğrendiğim 3 Şey:**
-   - `alg: none` çok kritik bir kütüphane zafiyetidir. Token imzasını doğrulamadan sadece içindeki datayı okuyan sistemler saldırıya açıktır.
-   - JWT tokenları localStorage'da saklanırsa XSS saldırısıyla saniyeler içinde çalınabilir, bu yüzden her zaman HTTPOnly çerez olarak gönderilmesi zorunludur.
-   - JWT "stateless" (durumsuz) olsa bile, anlık logout (iptal) durumlarında stateful hale geri dönüp Rediste bir "revoke list" oluşturmak kaçınılmaz bir best practice'dir.
+### Bulgular & Ekran Görüntüleri
+Kütüphane bazında lg: none kontrolü aktif edildi ve token sızsa dahi süresinin kısalığı sayesinde risk minimize edildi.
+
+### Çözüm & Öneri
+- Secret anahtarları .env üzerinden yönetilmeli ve karmaşık olmalıdır.
+- Tokenlar HttpOnly ve Secure çerezlerde saklanmalıdır.

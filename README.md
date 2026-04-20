@@ -1,24 +1,25 @@
-﻿# Seri-3: Web Guvenligi Lab (Kisim 1)
+﻿# BMU1208 Web Tabanlı Programlama - Seri 3 Web Güvenliği Lab
 
-**Ogrenci Bilgileri:**
-- **Isim:** NATHANAELLE
-- **Okul No:** 2408***150
-- **Ders:** BMU1208 - Web Guvenligi Lab (Hafta 9)
+**Öğrenci Bilgileri:**
+- **İsim:** Nathanaelle Bopti Ngah Bong
+- **Öğrenci ID:** 2408***150
 
-## Proje Ozeti
-Bu repo, Web Guvenligi Lab Seri-3 kapsaminda hazirlanan 10 mikro gorevi ve bonus calismalari icermektedir. 
+> [!IMPORTANT]
+> **Branch Notice:** All reports and tasks are located in the seri-3-lab branch.
 
-## Icerik (10 Mikro Gorev)
-- gorev-01: OWASP Top 10 Haritalama
-- gorev-02: SQL Injection Lab
-- gorev-03: XSS & CSP Korumasi
-- gorev-04: CSRF Token Sistemi
-- gorev-05: JWT Guvenligi Audit
-- gorev-06: OAuth 2.0 + PKCE Demo
-- gorev-07: Nmap + OWASP ZAP Taramasi
-- gorev-08: SAST Pipeline
-- gorev-09: SBOM + Trivy Scan
-- gorev-10: Security Headers A+
+## 📋 Task List
+- [G1 — OWASP Top 10 Haritalama](./gorev-01/rapor.md)
+- [G2 — SQL Injection Lab](./gorev-02/rapor.md)
+- [G3 — XSS + CSP Koruması](./gorev-03/rapor.md)
+- [G4 — CSRF Token Sistemi](./gorev-04/rapor.md)
+- [G5 — JWT Güvenliği Audit](./gorev-05/rapor.md)
+- [G6 — OAuth 2.0 + PKCE Demo](./gorev-06/rapor.md)
+- [G7 — Nmap + ZAP Taraması](./gorev-07/rapor.md)
+- [G8 — SAST Pipeline (Semgrep)](./gorev-08/rapor.md)
+- [G9 — SBOM + Trivy Scan](./gorev-09/rapor.md)
+- [G10 — Security Headers A+](./gorev-10/rapor.md)
 
-## AI Kullanim Beyani
-Bu laboratuvar calismasinda Antigravity AI asistandan destek alinmistir.
+---
+**Bonus Çalışmalar:**
+- [Bonus Paket A (Araç Labı)](./arac-labi/CHEATSHEET.md)
+- [Bonus Paket B (Kendi Araçlarım)](./kendi-araclarin/README.md)
