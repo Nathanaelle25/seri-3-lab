@@ -2,7 +2,7 @@
 
 **Ogrenci Bilgileri:**
 - **Isim:** NATHANAELLE
-- **Okul No:** 2408***150
+- **Okul No:** 24080410150
 - **Ders:** BMU1208 - Web Guvenligi Lab (Hafta 9)
 
 ## Proje Ozeti
